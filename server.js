@@ -31,30 +31,30 @@ app.use(session({
 // Serve static files from /public
 app.use(express.static(path.join(__dirname, 'public')));
 // ------------------ MongoDB Connection ------------------
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://akash_k080:8660543860@cluster0.wzdeyrm.mongodb.net/student_portal?retryWrites=true&w=majority';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://02fe23bcs115_db_user:Shivachandra123@cluster0.97ekzcp.mongodb.net/?appName=Cluster0';
 mongoose.connect(MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true
 })
-.then(async () => {
-  console.log('✅ MongoDB connected');
-  try {
-    const count = await Course.countDocuments();
-    if (count === 0) {
-      const sampleCourses = [
-        { title: 'Intro to Computer Science', description: 'Basics of CS', instructor: 'Dr. Priya Rao' },
-        { title: 'Calculus II', description: 'Integration and series', instructor: 'Prof. R. Menon' },
-        { title: 'Physics for Engineers', description: 'Mechanics and thermodynamics', instructor: 'Dr. G. Sharma' },
-        { title: 'Technical Communication', description: 'Writing for engineers', instructor: 'Ms. S. Iyer' }
-      ];
-      await Course.insertMany(sampleCourses);
-      console.log('✅ Seeded sample courses');
+  .then(async () => {
+    console.log('✅ MongoDB connected');
+    try {
+      const count = await Course.countDocuments();
+      if (count === 0) {
+        const sampleCourses = [
+          { title: 'Intro to Computer Science', description: 'Basics of CS', instructor: 'Dr. Priya Rao' },
+          { title: 'Calculus II', description: 'Integration and series', instructor: 'Prof. R. Menon' },
+          { title: 'Physics for Engineers', description: 'Mechanics and thermodynamics', instructor: 'Dr. G. Sharma' },
+          { title: 'Technical Communication', description: 'Writing for engineers', instructor: 'Ms. S. Iyer' }
+        ];
+        await Course.insertMany(sampleCourses);
+        console.log('✅ Seeded sample courses');
+      }
+    } catch (seedErr) {
+      console.warn('Could not seed courses:', seedErr && seedErr.message);
     }
-  } catch (seedErr) {
-    console.warn('Could not seed courses:', seedErr && seedErr.message);
-  }
-})
-.catch(err => console.error('❌ MongoDB connection error:', err));
+  })
+  .catch(err => console.error('❌ MongoDB connection error:', err));
 
 // ------------------ Frontend Routes ------------------
 // Home (login)
